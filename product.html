@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Choose By Category</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#f6f6f6;
+  padding-top:80px; /* navbar space */
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:70px;
+  background:rgba(0,0,0,0.85);
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+}
+
+.nav-links a:hover{
+  color:#f4b400;
+}
+
+/* PAGE */
+.page{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+
+.page h2{
+  font-size:28px;
+  margin-bottom:25px;
+  color:#111;
+}
+
+/* CATEGORY GRID */
+.category-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:22px;
+}
+
+.category-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.category-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.15);
+}
+
+.category-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.category-title{
+  padding:15px;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:#7a2bdc;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">make up</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="form2.html">Form</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <h2>Choose By Category</h2>
+
+  <div class="category-container">
+
+    <div class="category-card">
+      <img src="assets/Mini_s_jpg.webp">
+      <div class="category-title">Bag Makeup</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/lipstick.jpeg">
+      <div class="category-title">Lipstick</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/nails.jpeg">
+      <div class="category-title">Nails</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/powder.jpeg">
+      <div class="category-title">Powder</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/MakeupRemover-Collections-Banner_98357c07-269e-4f85-b5e0-e74096ed33ae_150x.avif">
+      <div class="category-title">Makeup Remover</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/Packshot_Lashes_SideSweep_1.webp">
+      <div class="category-title">Lashes</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/sba-glow-pdp-bundle-02.webp">
+      <div class="category-title">Creams</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/SBA_SkincareRoutineRefillBundle_Routine-2.webp">
+      <div class="category-title">Skincare</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/BeautyBase_PDP_Packshot_Protect_46c1fc98-4d1e-4b00-bc1c-0a6bc25da90c.jpg">
+      <div class="category-title">Primer</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/Sculpted_Packshot_BodyBaseMini_LightShimmer_1_R1_1.webp">
+      <div class="category-title">Body Base</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/Swatch_LightBlonde.jpg">
+      <div class="category-title">Highlighter</div>
+    </div>
+
+    <div class="category-card">
+      <img src="assets/Screenshot_2025-07-29_at_10.20.51.webp">
+      <div class="category-title">Serum</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

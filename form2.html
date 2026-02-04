@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Place Your Order</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#f4f4f4;
+  padding-top:90px; /* space for navbar */
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:70px;
+  background:rgba(0,0,0,0.85);
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  z-index:1000;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+}
+
+.nav-links a:hover{
+  color:#f4b400;
+}
+
+/* PAGE */
+.page{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+h2{
+  margin-bottom:25px;
+  font-size:28px;
+}
+
+/* FORM */
+.form-wrapper{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+form{
+  background:white;
+  max-width:450px;
+  width:100%;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:15px;
+}
+
+button{
+  background:#7a1f3d;
+  color:white;
+  border:none;
+  padding:12px;
+  width:100%;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+button:hover{
+  background:#611832;
+}
+
+#message{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+/* ORDER SUMMARY */
+#orderBox{
+  flex:1;
+  min-width:300px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  display:none;
+}
+
+#orderBox h3{
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">make up</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="form2.html">Form</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+<h2>Place Your Order</h2>
+
+<div class="form-wrapper">
+
+<form id="orderForm">
+  <input type="text" id="name" placeholder="Enter your name">
+  <input type="email" id="email" placeholder="Enter your email">
+
+  <select id="product">
+    <option value="">-- Choose Product --</option>
+    <option value="Lipstick" data-price="10">Lipstick - $10</option>
+    <option value="Powder" data-price="15">Powder - $15</option>
+    <option value="Skincare" data-price="20">Skincare - $20</option>
+    <option value="Primer" data-price="12">Primer - $12</option>
+  </select>
+
+  <select id="delivery">
+    <option value="">-- Delivery Option --</option>
+    <option value="Home Delivery">Home Delivery</option>
+    <option value="Store Pickup">Store Pickup</option>
+  </select>
+
+  <button type="submit">Order Now</button>
+  <p id="message"></p>
+</form>
+
+<div id="orderBox"></div>
+
+</div>
+</div>
+
+<script>
+let form = document.getElementById("orderForm");
+let nameInput = document.getElementById("name");
+let emailInput = document.getElementById("email");
+let productSelect = document.getElementById("product");
+let deliverySelect = document.getElementById("delivery");
+let message = document.getElementById("message");
+let orderBox = document.getElementById("orderBox");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = nameInput.value.trim();
+  let email = emailInput.value.trim();
+  let product = productSelect.value;
+  let delivery = deliverySelect.value;
+
+  let namePattern = /^[A-Za-z\s]+$/;
+  let errors = [];
+
+  if(name === "") errors.push("Name is required");
+  if(email === "") errors.push("Email is required");
+  if(product === "") errors.push("Select a product");
+  if(delivery === "") errors.push("Select delivery option");
+  if(name && !namePattern.test(name)) errors.push("Name must contain letters only");
+
+  if(errors.length > 0){
+    message.style.color = "red";
+    message.innerHTML = errors.join("<br>");
+    orderBox.style.display = "none";
+    return;
+  }
+
+  message.style.color = "green";
+  message.innerHTML = "Order Successful ✅";
+
+  let price = productSelect.options[productSelect.selectedIndex].dataset.price;
+
+  orderBox.style.display = "block";
+  orderBox.innerHTML = `
+    <h3>Order Summary</h3>
+    <p><b>Name:</b> ${name}</p>
+    <p><b>Email:</b> ${email}</p>
+    <p><b>Product:</b> ${product}</p>
+    <p><b>Price:</b> $${price}</p>
+    <p><b>Delivery:</b> ${delivery}</p>
+  `;
+});
+</script>
+
+</body>
+</html>
